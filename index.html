@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoveDaily | Fitness Tracker</title>
+  <link href="bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-success" href="index.html">MoveDaily</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="#goals">Goals</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tips">Tips</a></li>
+          <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+          <li class="nav-item"><a class="nav-link text-danger" href="logout.html">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero-section">
+      <div class="container py-5">
+        <p id="todayDate" class="text-success fw-semibold mb-2"></p>
+        <div class="row align-items-center">
+          <div class="col-lg-7">
+            <h1 id="welcomeName" class="display-5 fw-bold">Your dashboard</h1>
+            <p class="lead text-secondary">Your activity plan for today.</p>
+          </div>
+          <div class="col-lg-5 text-lg-end">
+            <a class="btn btn-success px-4 py-2" href="#goals">Set today's goal</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container my-5">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h3 mb-0">Today’s plan</h2>
+        
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <article class="card metric-card h-100 border-0 shadow-sm">
+            <div class="card-body">
+              <div class="metric-icon bg-green">👟</div>
+              <p class="text-secondary mb-1">Planned time</p><h3 class="fw-bold" id="planned">—</h3><small>minutes</small>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <article class="card metric-card h-100 border-0 shadow-sm">
+            <div class="card-body">
+              <div class="metric-icon bg-orange">🚴</div>
+              <p class="text-secondary mb-1">Activities</p><h3 class="fw-bold" id="types">—</h3><small>distinct activities</small>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <article class="card metric-card h-100 border-0 shadow-sm">
+            <div class="card-body">
+              <div class="metric-icon bg-blue">🏃</div>
+              <p class="text-secondary mb-1">Longest goal</p><h3 class="fw-bold" id="longest">—</h3><small>minutes</small>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <article class="card metric-card h-100 border-0 shadow-sm">
+            <div class="card-body">
+              <div class="metric-icon bg-purple">🎯</div>
+              <p class="text-secondary mb-1">Today's activity goals</p>
+              <h3 id="goalValue" class="fw-bold">No goals yet</h3>
+              <p id="goalStatus" class="small text-secondary mt-3 mb-2">Add goals below to begin.</p>
+              <div id="goalList" class="goal-list" aria-live="polite"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="container my-5" id="goals">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="p-4 rounded-4 goal-box h-100">
+            <h2 class="h3">Add a daily goal</h2>
+            <p class="text-secondary">Choose one activity to focus on today.</p>
+            <form id="goalForm">
+              <div class="mb-3">
+                <label class="form-label" for="activity">Activity</label>
+                <select class="form-select" id="activity" required>
+                  <option value="Walking">Walking</option>
+                  <option value="Running">Running</option>
+                  <option value="Cycling">Cycling</option>
+                  <option value="Yoga">Yoga</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="target">Target (minutes)</label>
+                <input class="form-control" id="target" type="number" min="1" max="1440" value="30" required>
+              </div>
+              <button class="btn btn-success w-100" type="submit">Save goal</button>
+              <p class="small mt-3 mb-0" id="goalMessage" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h2 class="h3 mb-1">Last 7 days</h2>
+                  <p class="text-secondary mb-0">Planned minutes per day</p>
+                </div>
+                <span class="fw-bold text-success" id="weekTotal">—</span>
+              </div>
+              <div class="chart mt-4" id="weekChart" aria-label="Planned minutes per day"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tips-section py-5" id="tips">
+      <div class="container">
+        <div class="text-center mb-4">
+          <p class="text-success fw-semibold mb-1">HEALTHY HABITS</p>
+          <h2>Quick wellness tips</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4"><article class="tip-card"><span>🧘</span><h3 class="h5">Take a stretch break</h3><p>Stand up and stretch for two minutes every hour.</p></article></div>
+          <div class="col-md-4"><article class="tip-card"><span>🥤</span><h3 class="h5">Carry water</h3><p>Keeping a bottle nearby makes it easier to stay hydrated.</p></article></div>
+          <div class="col-md-4"><article class="tip-card"><span>🌙</span><h3 class="h5">Rest well</h3><p>A regular bedtime helps your body recover after activity.</p></article></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-4 bg-dark text-white">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span>© 2026 MoveDaily Fitness Tracker</span>
+      <span class="text-white-50">Made with HTML, CSS, and Bootstrap</span>
+    </div>
+  </footer>
+
+  <script src="bootstrap.bundle.min.js"></script>
+  <script src="api.js"></script>
+  <script src="auth.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

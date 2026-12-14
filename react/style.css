@@ -1,0 +1,57 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: #21302a;
+  font-family: Arial, sans-serif;
+  background: #f7f9f8;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 18px max(5%, 24px);
+  background: white;
+  border-bottom: 1px solid #e5e8e6;
+}
+
+.top-bar strong { color: #198754; font-size: 1.3rem; }
+.top-bar a { margin-left: 18px; color: #425048; text-decoration: none; }
+.container { width: min(1100px, 90%); margin: auto; }
+.welcome { padding: 55px 0 32px; }
+.welcome p { margin: 0; color: #198754; font-weight: bold; }
+.welcome h1 { margin: 8px 0; font-size: 2.4rem; }
+.welcome span, .card p, .goal-section p, .weekly-card p, .tips p { color: #68736c; }
+
+.card-grid, .tip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card, .weekly-card, .tips article { padding: 24px; border-radius: 16px; background: white; box-shadow: 0 3px 12px #15251b0d; }
+.card h3 { margin: 8px 0 14px; }
+.card h3 small { color: #68736c; font-weight: normal; font-size: 0.9rem; }
+.card span { display: block; margin-top: 12px; color: #198754; font-size: 0.85rem; }
+.icon { font-size: 1.8rem; }
+.progress-line { height: 9px; overflow: hidden; border-radius: 9px; background: #e4ebe7; }
+.progress-line div { height: 100%; border-radius: 9px; }
+.green { background: #198754; }
+.orange { background: #f0a340; }
+.blue { background: #35a9d5; }
+
+.goal-section { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 24px; margin: 50px 0; padding: 28px; border-radius: 18px; background: #eaf7ee; }
+form { display: grid; gap: 8px; }
+select, input, button { padding: 11px; border: 1px solid #cbd4cf; border-radius: 7px; font: inherit; }
+button { margin-top: 8px; color: white; background: #198754; border: none; cursor: pointer; }
+.message { min-height: 20px; margin-top: 8px; color: #198754; }
+.chart { height: 150px; display: flex; align-items: end; justify-content: space-around; gap: 10px; border-bottom: 1px solid #dfe5e1; }
+.chart i { width: 25px; border-radius: 6px 6px 0 0; background: #198754; }
+.days { display: flex; justify-content: space-around; margin-top: 7px; color: #68736c; font-size: 0.8rem; }
+.tips { padding: 20px 0 60px; text-align: center; }
+.tips article { font-size: 1.7rem; }
+.tips h3 { margin: 12px 0 8px; font-size: 1rem; }
+.tips p { margin: 0; font-size: 0.9rem; }
+footer { padding: 24px; color: white; text-align: center; background: #21302a; }
+
+@media (max-width: 700px) {
+  .top-bar { align-items: center; }
+  .top-bar a { margin-left: 8px; font-size: 0.85rem; }
+  .card-grid, .tip-grid, .goal-section { grid-template-columns: 1fr; }
+  .welcome h1 { font-size: 2rem; }
+}
